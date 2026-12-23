@@ -1,0 +1,52 @@
+Step 1: Create sample files
+mkdir -p Source
+touch Source/file1.txt
+touch Source/file2.txt
+touch Source/file3.txt
+touch Source/file4.csv
+
+Step 2: Create a shell script
+code file_management.sh
+
+Step 3: Write the program
+#!/bin/bash
+
+source="Source"
+backup="Backup"
+count=0
+
+if [ ! -d "$backup" ]
+then
+    mkdir "$backup"
+    echo "Backup directory created"
+fi
+
+for file in "$source"/*.txt
+do
+    if [ -f "$file" ]
+    then
+        if cp "$file" "$backup/"
+        then
+            echo "Copied: $file"
+            count=$((count+1))
+        fi
+    fi
+done
+
+echo "Total files copied: $count"
+Save the file using Ctrl + S.
+
+Step 4: Execute the script
+chmod +x file_management.sh
+./file_management.sh
+
+Step 5: Expected Output
+Backup directory created
+Copied: Source/file1.txt
+Copied: Source/file2.txt
+Copied: Source/file3.txt
+Total files copied: 3
+
+Step 6: Verify the output
+ls Backup
+file1.txt  file2.txt  file3.txt

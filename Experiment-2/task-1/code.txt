@@ -1,0 +1,85 @@
+cd ~
+mkdir -p OSLab/Session03
+cd OSLab/Session03
+
+# Create a file
+echo "Welcome to Operating Systems Lab" > file1.txt
+
+# Inspect file permissions
+ls -l file1.txt
+
+# Symbolic permissions
+chmod 644 file1.txt
+chmod u+x file1.txt
+ls -l file1.txt
+
+chmod g+w file1.txt
+ls -l file1.txt
+
+chmod o-r file1.txt
+ls -l file1.txt
+
+# Octal permissions
+chmod 755 file1.txt
+ls -l file1.txt
+
+chmod 644 file1.txt
+ls -l file1.txt
+
+chmod 600 file1.txt
+ls -l file1.txt
+
+# Test read permission
+chmod 200 file1.txt
+cat file1.txt
+
+chmod u+r file1.txt
+cat file1.txt
+
+# Test write permission
+chmod 444 file1.txt
+echo "New Line" >> file1.txt
+
+chmod u+w file1.txt
+echo "New Line" >> file1.txt
+cat file1.txt
+
+# Test execute permission
+echo -e '#!/bin/bash\necho "Welcome to OS Lab"' > hello.sh
+
+chmod 644 hello.sh
+./hello.sh
+
+chmod u+x hello.sh
+./hello.sh
+
+# Check ownership
+whoami
+id
+ls -l file1.txt
+
+# Change ownership
+sudo chown root:root file1.txt
+ls -l file1.txt
+
+# Restore ownership
+sudo chown $USER:$(id -gn) file1.txt
+ls -l file1.txt
+
+# Check and save default permissions
+umask
+original_umask=$(umask)
+
+# Change umask
+umask 022
+touch sample1.txt
+mkdir Folder1
+ls -ld sample1.txt Folder1
+
+umask 077
+touch sample2.txt
+mkdir Folder2
+ls -ld sample2.txt Folder2
+
+# Restore original umask
+umask "$original_umask"
